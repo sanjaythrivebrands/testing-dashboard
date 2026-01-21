@@ -7,11 +7,12 @@ import { FilterBar } from '../components/FilterBar';
 import { StatusBadge } from '../components/StatusBadge';
 import { Button } from '../components/Button';
 import { Modal } from '../components/Modal';
+import { NotesSection } from '../components/NotesSection';
 import type { ProblemType, SolvingStatus, TestEntry, Visibility } from '../types';
 import { IssueDetailDrawer } from '../components/IssueDetailDrawer';
 
 export const ProjectDashboard: React.FC = () => {
-  const { currentProject, issues, userRole, deleteIssue, updateIssue, addIssue } = useApp();
+  const { currentProject, issues, user, logout, deleteIssue, updateIssue, addIssue } = useApp();
   const navigate = useNavigate();
   const [selectedModule, setSelectedModule] = useState('All');
   const [selectedProblemType, setSelectedProblemType] = useState<ProblemType | 'All'>('All');
@@ -118,13 +119,19 @@ export const ProjectDashboard: React.FC = () => {
               <h1 className="text-xl sm:text-2xl font-bold text-white mb-1">{currentProject.projectName}</h1>
               <p className="text-purple-100 text-xs sm:text-sm mb-3">{currentProject.description}</p>
               <div className="flex flex-wrap gap-2 sm:gap-3">
-                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">Role: {userRole}</span>
+                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">Role: {user?.role}</span>
                 <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">Project: {currentProject.projectName}</span>
               </div>
             </div>
             <div className="flex items-center gap-2 sm:gap-3">
               <button className="hrms-pill bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 transition-colors text-xs sm:text-sm">
-                <span className="text-white">👤 {userRole}</span>
+                <span className="text-white">👤 {user?.name}</span>
+              </button>
+              <button 
+                onClick={logout}
+                className="hrms-pill bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 transition-colors text-xs sm:text-sm"
+              >
+                <span className="text-white">🚪 Logout</span>
               </button>
             </div>
           </div>
@@ -560,6 +567,15 @@ export const ProjectDashboard: React.FC = () => {
           setSelectedIssue(null);
         }}
       />
+
+      {/* Notes Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+        <NotesSection 
+          projectId={currentProject.id || currentProject._id} 
+          userRole={user?.role || 'Tester'}
+          currentUserId={user?.id || ''}
+        />
+      </div>
     </div>
   );
 };

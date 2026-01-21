@@ -8,7 +8,7 @@ import { Modal } from '../components/Modal';
 import type { Project } from '../types';
 
 export const ProjectSelection: React.FC = () => {
-  const { projects, setCurrentProject, addProject, updateProject, deleteProject, getProjectStats, userRole, setUserRole } = useApp();
+  const { projects, setCurrentProject, addProject, updateProject, deleteProject, getProjectStats, user, logout } = useApp();
   const navigate = useNavigate();
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -65,15 +65,18 @@ export const ProjectSelection: React.FC = () => {
               <h1 className="text-xl sm:text-2xl font-bold text-white mb-1">Project Testing Portal</h1>
               <p className="text-purple-100 text-xs sm:text-sm mb-3">Manage projects, track issues, and monitor testing progress</p>
               <div className="flex flex-wrap gap-2 sm:gap-3">
-                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">Role: {userRole}</span>
-                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">admin@testhub.com</span>
+                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">Role: {user?.role}</span>
+                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">{user?.email}</span>
               </div>
             </div>
             <div className="flex items-center gap-2 sm:gap-3">
               <button className="hrms-pill bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 transition-colors text-xs sm:text-sm">
-                <span className="text-white">👤 Admin User</span>
+                <span className="text-white">👤 {user?.name}</span>
               </button>
-              <button className="hrms-pill bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 transition-colors text-xs sm:text-sm">
+              <button 
+                onClick={logout}
+                className="hrms-pill bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 transition-colors text-xs sm:text-sm"
+              >
                 <span className="text-white">🚪 Logout</span>
               </button>
             </div>
@@ -92,7 +95,7 @@ export const ProjectSelection: React.FC = () => {
               Dashboard
             </button>
             <button 
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/projects')}
               className="text-white bg-gray-600 px-3 sm:px-4 py-1 rounded font-medium text-sm whitespace-nowrap"
             >
               Projects
@@ -115,47 +118,25 @@ export const ProjectSelection: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">Projects</h2>
             <p className="text-gray-600 text-sm sm:text-base">Manage your testing projects</p>
           </div>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
-            <span className="text-gray-600 text-sm">Role:</span>
-            <div className="bg-gray-100 rounded-full p-1 flex gap-1">
-              <button
-                onClick={() => setUserRole('Tester')}
-                className={`px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-medium transition-all ${
-                  userRole === 'Tester'
-                    ? 'bg-primary-blue text-white'
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                Tester
-              </button>
-              <button
-                onClick={() => setUserRole('Project Handler')}
-                className={`px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-medium transition-all ${
-                  userRole === 'Project Handler'
-                    ? 'bg-primary-blue text-white'
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                Project Handler
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Action Bar */}
-        <div className="mb-6 flex justify-end">
-          <Button onClick={() => setIsCreateModalOpen(true)}>
-            + Add New Project
-          </Button>
-        </div>
+        {(user?.role === 'Admin' || user?.role === 'Tester') && (
+          <div className="mb-6 flex justify-end">
+            <Button onClick={() => setIsCreateModalOpen(true)}>
+              + Add New Project
+            </Button>
+          </div>
+        )}
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {projects.map((project, index) => {
-            const stats = getProjectStats(project.id);
+            const projectId = project.id || project._id;
+            const stats = getProjectStats(projectId);
             return (
               <motion.div
-                key={project.id}
+                key={projectId || `project-${index}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
@@ -177,7 +158,7 @@ export const ProjectSelection: React.FC = () => {
                         </svg>
                       </button>
                       <button
-                        onClick={(e) => handleDeleteProject(e, project.id)}
+                        onClick={(e) => handleDeleteProject(e, project.id || project._id)}
                         className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors"
                         title="Delete Project"
                       >

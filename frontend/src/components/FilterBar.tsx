@@ -34,7 +34,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onChange={(e) => onModuleChange(e.target.value)}
             className="hrms-input w-full"
           >
-            <option value="All">All Modules</option>
+            <option value="All">All</option>
             {modules.map((module) => (
               <option key={module} value={module}>
                 {module}
@@ -51,7 +51,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onChange={(e) => onProblemTypeChange(e.target.value as ProblemType | 'All')}
             className="hrms-input w-full"
           >
-            <option value="All">All Types</option>
+            <option value="All">All</option>
             {problemTypes.map((type) => (
               <option key={type} value={type}>
                 {type}
@@ -68,7 +68,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onChange={(e) => onStatusChange(e.target.value as SolvingStatus | 'All')}
             className="hrms-input w-full"
           >
-            <option value="All">All Statuses</option>
+            <option value="All">All</option>
             {statuses.map((status) => (
               <option key={status} value={status}>
                 {status}

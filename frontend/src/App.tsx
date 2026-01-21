@@ -2,48 +2,81 @@ import { useEffect } from 'react';
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { Login } from './pages/Login';
+import { Register } from './pages/Register';
 import { ProjectSelection } from './pages/ProjectSelection';
 import { ProjectDashboard } from './pages/ProjectDashboard';
 import { Dashboard } from './pages/Dashboard';
 import { Reports } from './pages/Reports';
 import { AddTestPage } from './pages/AddTestPage';
-import { mockProjects, mockIssues } from './data/mockData';
-
-// Component to initialize mock data
-const DataInitializer: React.FC = () => {
-  useEffect(() => {
-    // Initialize mock data if localStorage is empty
-    const savedProjects = localStorage.getItem('projects');
-    const savedIssues = localStorage.getItem('issues');
-    
-    if (!savedProjects || JSON.parse(savedProjects).length === 0) {
-      localStorage.setItem('projects', JSON.stringify(mockProjects));
-    }
-    
-    if (!savedIssues || JSON.parse(savedIssues).length === 0) {
-      localStorage.setItem('issues', JSON.stringify(mockIssues));
-    }
-  }, []); // Only run once on mount
-
-  return null;
-};
 
 // Main App Routes
 const AppRoutes: React.FC = () => {
+  const { isAuthenticated } = useApp();
+
   return (
     <Routes>
-      <Route path="/" element={<ProjectSelection />} />
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/reports" element={<Reports />} />
+      {/* Public Routes */}
+      <Route 
+        path="/login" 
+        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />} 
+      />
+      <Route 
+        path="/register" 
+        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />} 
+      />
+
+      {/* Protected Routes */}
+      <Route 
+        path="/" 
+        element={
+          <ProtectedRoute>
+            <Navigate to="/dashboard" replace />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/dashboard" 
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/projects" 
+        element={
+          <ProtectedRoute>
+            <ProjectSelection />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/reports" 
+        element={
+          <ProtectedRoute>
+            <Reports />
+          </ProtectedRoute>
+        } 
+      />
       <Route 
         path="/project/:projectId" 
-        element={<ProjectDashboardWrapper />} 
+        element={
+          <ProtectedRoute>
+            <ProjectDashboardWrapper />
+          </ProtectedRoute>
+        } 
       />
       <Route 
         path="/add-test" 
-        element={<AddTestPage />} 
+        element={
+          <ProtectedRoute>
+            <AddTestPage />
+          </ProtectedRoute>
+        } 
       />
-      <Route path="*" element={<Navigate to="/" />} />
+      <Route path="*" element={<Navigate to="/dashboard" />} />
     </Routes>
   );
 };
@@ -75,7 +108,6 @@ function App() {
   return (
     <BrowserRouter>
       <AppProvider>
-        <DataInitializer />
         <AppRoutes />
       </AppProvider>
     </BrowserRouter>

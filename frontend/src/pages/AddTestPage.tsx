@@ -6,7 +6,7 @@ import type { ProblemType, Visibility } from '../types';
 import { useNavigate } from 'react-router-dom';
 
 export const AddTestPage: React.FC = () => {
-  const { currentProject, addIssue, userRole } = useApp();
+  const { currentProject, addIssue, user } = useApp();
   const navigate = useNavigate();
   
   const [formData, setFormData] = useState({
@@ -62,11 +62,11 @@ export const AddTestPage: React.FC = () => {
     }
   };
 
-  if (userRole !== 'Tester') {
+  if (user?.role !== 'Tester' && user?.role !== 'Admin') {
     return (
       <div className="min-h-screen p-8 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-400 text-lg mb-4">Only Testers can add new issues</p>
+          <p className="text-gray-400 text-lg mb-4">Only Testers and Admins can add new issues</p>
           <Button onClick={() => navigate('/')}>Go Back</Button>
         </div>
       </div>

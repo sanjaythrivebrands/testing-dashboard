@@ -8,7 +8,7 @@ import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
 export const Reports: React.FC = () => {
-  const { projects, issues, userRole } = useApp();
+  const { projects, issues, user, logout } = useApp();
   const navigate = useNavigate();
   const [selectedProject, setSelectedProject] = useState<string>('all');
   const [exportFormat, setExportFormat] = useState<'excel' | 'csv' | 'pdf'>('excel');
@@ -154,13 +154,19 @@ export const Reports: React.FC = () => {
               <h1 className="text-xl sm:text-2xl font-bold text-white mb-1">Project Testing Portal</h1>
               <p className="text-purple-100 text-xs sm:text-sm mb-3">Generate and download project issue reports</p>
               <div className="flex flex-wrap gap-2 sm:gap-3">
-                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">Role: {userRole}</span>
-                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">admin@testhub.com</span>
+                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">Role: {user?.role}</span>
+                <span className="hrms-pill bg-purple-700/50 backdrop-blur-sm text-white border border-purple-400/30 text-xs sm:text-sm">{user?.email}</span>
               </div>
             </div>
             <div className="flex items-center gap-2 sm:gap-3">
               <button className="hrms-pill bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 transition-colors text-xs sm:text-sm">
-                <span className="text-white">👤 {userRole}</span>
+                <span className="text-white">👤 {user?.name}</span>
+              </button>
+              <button 
+                onClick={logout}
+                className="hrms-pill bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 transition-colors text-xs sm:text-sm"
+              >
+                <span className="text-white">🚪 Logout</span>
               </button>
             </div>
           </div>

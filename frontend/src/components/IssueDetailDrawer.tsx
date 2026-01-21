@@ -13,11 +13,11 @@ interface IssueDetailDrawerProps {
 }
 
 export const IssueDetailDrawer: React.FC<IssueDetailDrawerProps> = ({ issue, isOpen, onClose }) => {
-  const { userRole, updateIssue, issues } = useApp();
+  const { user, updateIssue, issues } = useApp();
   const [updateText, setUpdateText] = useState('');
   
   // Get the latest issue data from context
-  const currentIssue = issue ? issues.find(i => i.id === issue.id) || issue : null;
+  const currentIssue = issue ? issues.find(i => (i.id || i._id) === (issue.id || issue._id)) || issue : null;
   const [status, setStatus] = useState<SolvingStatus>(currentIssue?.solvingStatus || 'Open');
 
   // Update status when issue changes
@@ -29,23 +29,34 @@ export const IssueDetailDrawer: React.FC<IssueDetailDrawerProps> = ({ issue, isO
 
   if (!currentIssue) return null;
 
-  const canEdit = userRole === 'Project Handler';
+  // Admin and Developer can edit issues
+  // Tester can edit their own issues
+  const canEdit = user?.role === 'Admin' || user?.role === 'Developer' || 
+                  (user?.role === 'Tester' && currentIssue.createdBy === user?.id);
 
-  const handleUpdate = () => {
+  const handleUpdate = async () => {
     if (updateText.trim() && currentIssue) {
-      updateIssue(currentIssue.id, {
-        projectHolderUpdate: updateText,
-        solvingStatus: status,
-      });
-      setUpdateText('');
-      alert('Issue updated successfully!');
+      try {
+        await updateIssue(currentIssue.id || currentIssue._id, {
+          projectHolderUpdate: updateText,
+          solvingStatus: status,
+        });
+        setUpdateText('');
+        alert('Issue updated successfully!');
+      } catch (error: any) {
+        alert('Failed to update issue: ' + error.message);
+      }
     }
   };
 
-  const handleStatusChange = (newStatus: SolvingStatus) => {
+  const handleStatusChange = async (newStatus: SolvingStatus) => {
     setStatus(newStatus);
     if (canEdit && currentIssue) {
-      updateIssue(currentIssue.id, { solvingStatus: newStatus });
+      try {
+        await updateIssue(currentIssue.id || currentIssue._id, { solvingStatus: newStatus });
+      } catch (error: any) {
+        alert('Failed to update status: ' + error.message);
+      }
     }
   };
 
