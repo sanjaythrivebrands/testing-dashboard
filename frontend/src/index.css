@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 min-h-screen;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  /* HRMS Header Style - Purple Gradient (2 shades darker) */
+  .hrms-header {
+    background: linear-gradient(135deg, #581c87 0%, #6b21a8 50%, #7c3aed 100%);
+    @apply text-white;
+  }
+  
+  /* HRMS Navigation Bar - Dark Gray */
+  .hrms-nav {
+    @apply bg-gray-800 text-white;
+  }
+  
+  /* HRMS Card Style */
+  .hrms-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+  
+  .hrms-card-hover {
+    @apply hover:shadow-md transition-shadow duration-200;
+  }
+  
+  /* HRMS Button Styles */
+  .hrms-btn-primary {
+    @apply bg-primary-blue text-white px-4 py-2 rounded-full font-medium hover:bg-blue-600 transition-colors duration-200;
+  }
+  
+  .hrms-btn-secondary {
+    @apply bg-gray-100 text-gray-700 px-4 py-2 rounded-full font-medium hover:bg-gray-200 transition-colors duration-200;
+  }
+  
+  /* HRMS Status Badge */
+  .hrms-status-active {
+    @apply bg-green-100 text-status-green px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  .hrms-status-inactive {
+    @apply bg-red-100 text-status-red px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  /* HRMS Pill Badge */
+  .hrms-pill {
+    @apply bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm;
+  }
+  
+  /* HRMS Input */
+  .hrms-input {
+    @apply border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent;
+  }
+  
+  /* HRMS Search Bar */
+  .hrms-search {
+    @apply border border-gray-300 rounded-lg px-4 py-2 pl-10 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent;
+  }
+}

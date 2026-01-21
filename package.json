@@ -1,0 +1,17 @@
+{
+  "name": "testhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Project Testing & Defect Tracking Portal",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "preview": "cd frontend && npm run preview",
+    "lint": "cd frontend && npm run lint"
+  }
+}
+
