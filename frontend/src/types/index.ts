@@ -41,3 +41,16 @@ export interface ProjectStats {
   closed: number;
 }
 
+export interface Note {
+  id: string;
+  _id?: string;
+  projectId: string;
+  userId: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  user?: {
+    name: string;
+    email: string;
+  };
+}
